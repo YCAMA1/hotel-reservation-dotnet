@@ -1,0 +1,26 @@
+@model string
+@{
+    var classe = Model switch
+    {
+        "Confirmee" => "bg-success",
+        "Paye" => "bg-success",
+        "Annulee" => "bg-danger",
+        "EnAttente" => "bg-warning text-dark",
+        "Terminee" => "bg-secondary",
+        "Annule" => "bg-danger",
+        "Rembourse" => "bg-secondary",
+        _ => "bg-info text-dark"
+    };
+    var libelle = Model switch
+    {
+        "Confirmee" => "Confirmée",
+        "Annulee" => "Annulée",
+        "EnAttente" => "En attente",
+        "Terminee" => "Terminée",
+        "Paye" => "Payé",
+        "Annule" => "Annulé",
+        "Rembourse" => "Remboursé",
+        _ => Model
+    };
+}
+<span class="badge badge-statut @classe">@libelle</span>
