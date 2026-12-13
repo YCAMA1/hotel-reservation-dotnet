@@ -1,0 +1,13 @@
+@model Paiement
+@{
+    ViewData["Title"] = "Supprimer le paiement";
+}
+<h2>Supprimer le paiement</h2>
+<div class="alert alert-danger mt-3" style="max-width:640px">
+    Voulez-vous vraiment supprimer le paiement de <strong>@Model.Montant.ToString("0.00") MAD</strong>
+    (réservation @Model.Reservation?.CodeConfirmation) ?
+</div>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+</form>

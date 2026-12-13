@@ -1,0 +1,37 @@
+@model Paiement
+@{
+    ViewData["Title"] = ViewBag.Titre;
+}
+<h2>@ViewBag.Titre</h2>
+<form method="post" class="card p-4 mt-3" style="max-width:640px">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="ReservationId" class="form-label">Réservation</label>
+        <select asp-for="ReservationId" asp-items="ViewBag.ReservationsSelect" class="form-select"><option value="">-- Choisir une réservation --</option></select>
+        <span asp-validation-for="ReservationId" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-6 mb-3"><label asp-for="Montant" class="form-label">Montant (MAD)</label><input asp-for="Montant" type="number" step="0.01" min="0" class="form-control" /><span asp-validation-for="Montant" class="text-danger"></span></div>
+        <div class="col-6 mb-3"><label asp-for="DatePaiement" class="form-label">Date</label><input asp-for="DatePaiement" type="datetime-local" class="form-control" /></div>
+    </div>
+    <div class="row">
+        <div class="col-6 mb-3">
+            <label asp-for="ModePaiement" class="form-label">Mode de paiement</label>
+            <select asp-for="ModePaiement" class="form-select">
+                <option value="Carte">Carte</option>
+                <option value="Especes">Espèces</option>
+                <option value="Virement">Virement</option>
+            </select>
+        </div>
+        <div class="col-6 mb-3">
+            <label asp-for="Statut" class="form-label">Statut</label>
+            <select asp-for="Statut" class="form-select">
+                <option value="Paye">Payé</option>
+                <option value="EnAttente">En attente</option>
+                <option value="Rembourse">Remboursé</option>
+                <option value="Annule">Annulé</option>
+            </select>
+        </div>
+    </div>
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-gold">Enregistrer</button><a class="btn btn-outline-secondary" asp-action="Index">Retour</a></div>
+</form>

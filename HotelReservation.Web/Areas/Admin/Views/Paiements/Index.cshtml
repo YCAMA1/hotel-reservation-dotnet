@@ -1,0 +1,58 @@
+@model PagedList<Paiement>
+@{
+    ViewData["Title"] = "Paiements";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Paiements</h2>
+    <a class="btn btn-gold" asp-action="Create">+ Nouveau paiement</a>
+</div>
+<p class="text-muted">Total encaissé : <strong>@(((decimal)ViewBag.TotalPaye).ToString("0.00")) MAD</strong></p>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3"><input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Code réservation ou client..." /></div>
+    <div class="col-md-2">
+        <select name="statut" class="form-select">
+            <option value="">Tous les statuts</option>
+            <option value="Paye" selected="@(ViewBag.Statut == "Paye")">Payé</option>
+            <option value="EnAttente" selected="@(ViewBag.Statut == "EnAttente")">En attente</option>
+            <option value="Rembourse" selected="@(ViewBag.Statut == "Rembourse")">Remboursé</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="mode" class="form-select">
+            <option value="">Tous les modes</option>
+            <option value="Carte" selected="@(ViewBag.Mode == "Carte")">Carte</option>
+            <option value="Especes" selected="@(ViewBag.Mode == "Especes")">Espèces</option>
+            <option value="Virement" selected="@(ViewBag.Mode == "Virement")">Virement</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="tri" class="form-select">
+            <option value="">Plus récents</option>
+            <option value="ancien" selected="@(ViewBag.Tri == "ancien")">Plus anciens</option>
+            <option value="montant_desc" selected="@(ViewBag.Tri == "montant_desc")">Montant décroissant</option>
+            <option value="montant" selected="@(ViewBag.Tri == "montant")">Montant croissant</option>
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-navy w-100" type="submit">Filtrer</button></div>
+</form>
+<div class="table-responsive"><table class="table table-hover bg-white">
+<thead><tr><th>Réservation</th><th>Client</th><th>Date</th><th>Mode</th><th>Montant</th><th>Statut</th><th></th></tr></thead>
+<tbody>
+@foreach (var p in Model.Items)
+{
+    <tr>
+        <td>@p.Reservation?.CodeConfirmation</td>
+        <td>@p.Reservation?.Client?.Prenom @p.Reservation?.Client?.Nom</td>
+        <td>@p.DatePaiement.ToString("dd/MM/yyyy HH:mm")</td>
+        <td>@p.ModePaiement</td>
+        <td>@p.Montant.ToString("0.00") MAD</td>
+        <td><partial name="_BadgeStatut" model="@p.Statut" /></td>
+        <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@p.Id">Modifier</a>
+            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@p.Id">Supprimer</a>
+        </td>
+    </tr>
+}
+</tbody></table></div>
+<p class="text-muted">@Model.TotalItems paiement(s)</p>
+<partial name="_Pagination" />
