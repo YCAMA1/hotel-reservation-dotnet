@@ -1,0 +1,35 @@
+:root {
+    --navy: #0d2147;
+    --navy-light: #16305f;
+    --gold: #d4a94e;
+    --gold-light: #f3e5c3;
+}
+body { font-family: "Segoe UI", Tahoma, sans-serif; background: #f7f5f0; color: #222; }
+.navbar-hotel { background: var(--navy); }
+.navbar-hotel .nav-link, .navbar-hotel .navbar-brand { color: #fff !important; }
+.navbar-hotel .nav-link:hover { color: var(--gold) !important; }
+.brand-gold { color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+.hero {
+    background: linear-gradient(rgba(13,33,71,.72), rgba(13,33,71,.55)), url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600") center/cover;
+    color: #fff; padding: 90px 0 70px; border-bottom: 5px solid var(--gold);
+}
+.hero h1 { font-weight: 800; font-size: 3rem; }
+.btn-gold { background: var(--gold); color: var(--navy); font-weight: 700; border: none; }
+.btn-gold:hover { background: #c29a3d; color: var(--navy); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-light); color: #fff; }
+.card-chambre { border: none; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 22px rgba(13,33,71,.12); height: 100%; }
+.card-chambre img { height: 200px; object-fit: cover; width: 100%; background: var(--gold-light); }
+.prix { color: var(--navy); font-size: 1.5rem; font-weight: 800; }
+.prix small { font-size: .85rem; color: #777; font-weight: 400; }
+.search-box { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.25); color: #222; }
+.footer-hotel { background: var(--navy); color: #cfd8ea; padding: 36px 0 20px; margin-top: 60px; }
+.footer-hotel a { color: var(--gold); text-decoration: none; }
+.sidebar { background: var(--navy); min-height: 100vh; padding: 22px 14px; }
+.sidebar .nav-link { color: #cfd8ea; border-radius: 8px; margin-bottom: 4px; }
+.sidebar .nav-link:hover, .sidebar .nav-link.active { background: var(--navy-light); color: var(--gold); }
+.stat-card { border: none; border-radius: 14px; box-shadow: 0 6px 20px rgba(13,33,71,.10); border-left: 6px solid var(--gold); }
+.stat-card .valeur { font-size: 1.9rem; font-weight: 800; color: var(--navy); }
+.table thead { background: var(--navy); color: #fff; }
+.badge-statut { font-size: .82rem; padding: 6px 12px; border-radius: 20px; }
+.auth-box { max-width: 460px; margin: 50px auto; background: #fff; border-radius: 16px; padding: 36px; box-shadow: 0 10px 32px rgba(13,33,71,.14); border-top: 6px solid var(--gold); }
