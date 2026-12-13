@@ -1,0 +1,12 @@
+@model Utilisateur
+@{
+    ViewData["Title"] = "Supprimer l'utilisateur";
+}
+<h2>Supprimer l'utilisateur</h2>
+<div class="alert alert-danger mt-3" style="max-width:640px">
+    Voulez-vous vraiment supprimer <strong>@Model.Prenom @Model.Nom</strong> (@Model.Email) ?
+</div>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+</form>
