@@ -1,0 +1,28 @@
+@model Chambre
+@{
+    ViewData["Title"] = ViewBag.Titre;
+}
+<h2>@ViewBag.Titre</h2>
+<form method="post" class="card p-4 mt-3" style="max-width:560px">
+    @Html.AntiForgeryToken()
+    <div class="row">
+        <div class="col-6 mb-3"><label asp-for="Numero" class="form-label">Numéro</label><input asp-for="Numero" class="form-control" /><span asp-validation-for="Numero" class="text-danger"></span></div>
+        <div class="col-6 mb-3"><label asp-for="Etage" class="form-label">Étage</label><input asp-for="Etage" type="number" class="form-control" /></div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TypeChambreId" class="form-label">Type de chambre</label>
+        <select asp-for="TypeChambreId" asp-items="ViewBag.TypesSelect" class="form-select"></select>
+        <span asp-validation-for="TypeChambreId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Etat" class="form-label">État</label>
+        <select asp-for="Etat" class="form-select">
+            <option value="Libre">Libre</option>
+            <option value="Reservee">Réservée</option>
+            <option value="Occupee">Occupée</option>
+            <option value="HorsService">Hors service</option>
+        </select>
+    </div>
+    <div class="form-check mb-3"><input asp-for="Disponible" class="form-check-input" /><label asp-for="Disponible" class="form-check-label">Disponible à la réservation</label></div>
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-gold">Enregistrer</button><a class="btn btn-outline-secondary" asp-action="Index">Retour</a></div>
+</form>

@@ -1,0 +1,62 @@
+@model PagedList<Chambre>
+@{
+    ViewData["Title"] = "Chambres";
+    var types = ViewBag.Types as List<TypeChambre> ?? new List<TypeChambre>();
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Chambres</h2>
+    <a class="btn btn-gold" asp-action="Create">+ Nouvelle chambre</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3"><input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Numéro ou type..." /></div>
+    <div class="col-md-2">
+        <select name="etat" class="form-select">
+            <option value="">Tous les états</option>
+            <option value="Libre" selected="@(ViewBag.Etat == "Libre")">Libre</option>
+            <option value="Reservee" selected="@(ViewBag.Etat == "Reservee")">Réservée</option>
+            <option value="Occupee" selected="@(ViewBag.Etat == "Occupee")">Occupée</option>
+            <option value="HorsService" selected="@(ViewBag.Etat == "HorsService")">Hors service</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="typeId" class="form-select">
+            <option value="">Tous les types</option>
+            @foreach (var t in types)
+            {
+                <option value="@t.Id" selected="@(ViewBag.TypeId == t.Id)">@t.Nom</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="tri" class="form-select">
+            <option value="">Numéro</option>
+            <option value="etage" selected="@(ViewBag.Tri == "etage")">Étage</option>
+            <option value="prix_desc" selected="@(ViewBag.Tri == "prix_desc")">Prix décroissant</option>
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-navy w-100" type="submit">Filtrer</button></div>
+</form>
+<div class="table-responsive"><table class="table table-hover bg-white">
+<thead><tr><th>Numéro</th><th>Étage</th><th>Type</th><th>Prix / nuit</th><th>État</th><th>Disponible</th><th></th></tr></thead>
+<tbody>
+@foreach (var c in Model.Items)
+{
+    <tr>
+        <td><strong>@c.Numero</strong></td>
+        <td>@c.Etage</td>
+        <td>@c.TypeChambre?.Nom</td>
+        <td>@c.TypeChambre?.PrixParNuit.ToString("0") MAD</td>
+        <td><span class="badge @(c.Etat == "Libre" ? "bg-success" : c.Etat == "HorsService" ? "bg-danger" : "bg-warning text-dark")">@c.Etat</span></td>
+        <td>@(c.Disponible ? "Oui" : "Non")</td>
+        <td class="text-end">
+            <form asp-action="BasculerDisponibilite" asp-route-id="@c.Id" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm @(c.Disponible ? "btn-outline-warning" : "btn-outline-success")">@(c.Disponible ? "Rendre indisponible" : "Rendre disponible")</button>
+            </form>
+            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@c.Id">Modifier</a>
+            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@c.Id">Supprimer</a>
+        </td>
+    </tr>
+}
+</tbody></table></div>
+<p class="text-muted">@Model.TotalItems chambre(s)</p>
+<partial name="_Pagination" />
