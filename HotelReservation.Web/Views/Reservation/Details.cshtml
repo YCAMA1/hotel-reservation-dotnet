@@ -1,0 +1,37 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Réservation " + Model.CodeConfirmation;
+}
+<div class="container mt-4" style="max-width:820px">
+    <h2>Réservation @Model.CodeConfirmation</h2>
+    <div class="card p-4 mt-3">
+        <div class="row">
+            <div class="col-md-8">
+                <p><strong>Client :</strong> @Model.Client?.Prenom @Model.Client?.Nom</p>
+                <p><strong>Chambre :</strong> @Model.Chambre?.TypeChambre?.Nom — N° @Model.Chambre?.Numero, étage @Model.Chambre?.Etage</p>
+                <p><strong>Arrivée :</strong> @Model.DateArrivee.ToString("dd/MM/yyyy") &nbsp; <strong>Départ :</strong> @Model.DateDepart.ToString("dd/MM/yyyy")</p>
+                <p><strong>Personnes :</strong> @Model.NombrePersonnes</p>
+                <p><strong>Montant total :</strong> @Model.MontantTotal.ToString("0.00") MAD</p>
+                <p><strong>Statut :</strong> <partial name="_BadgeStatut" model="@Model.Statut" /></p>
+                @if (Model.Paiements.Any())
+                {
+                    <p><strong>Paiement :</strong> @Model.Paiements.First().ModePaiement — <partial name="_BadgeStatut" model="@Model.Paiements.First().Statut" /></p>
+                }
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                    <a class="btn btn-gold" asp-action="TelechargerBon" asp-route-id="@Model.Id">Télécharger le bon PDF</a>
+                    <a class="btn btn-outline-secondary" asp-action="MesReservations">Mes réservations</a>
+                    @if (Model.Statut != "Annulee" && Model.Statut != "Terminee")
+                    {
+                        <form asp-action="Annuler" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Annuler cette réservation ?');">
+                            <button type="submit" class="btn btn-outline-danger">Annuler la réservation</button>
+                        </form>
+                    }
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="data:image/png;base64,@ViewBag.QrBase64" alt="QR code de la réservation" class="img-fluid border rounded p-2 bg-white" style="max-width:200px" />
+                <p class="text-muted small mt-2">Présentez ce QR code à la réception</p>
+            </div>
+        </div>
+    </div>
+</div>

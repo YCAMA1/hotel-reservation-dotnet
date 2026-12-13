@@ -1,0 +1,48 @@
+@model ReservationViewModel
+@{
+    ViewData["Title"] = "Réserver";
+    var chambre = ViewBag.Chambre as Chambre;
+}
+<div class="container mt-4" style="max-width:720px">
+    <h2>Finaliser la réservation</h2>
+    @if (chambre != null)
+    {
+        <div class="card p-3 mb-3">
+            <h5>@chambre.TypeChambre?.Nom — Chambre N° @chambre.Numero (étage @chambre.Etage)</h5>
+            <p class="text-muted mb-1">@chambre.TypeChambre?.Description</p>
+            <p class="prix mb-0">@chambre.TypeChambre?.PrixParNuit.ToString("0") MAD <small>/ nuit</small></p>
+        </div>
+    }
+    <form asp-action="Creer" method="post" class="card p-4">
+        <input type="hidden" asp-for="ChambreId" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="DateArrivee" class="form-label">Date d'arrivée</label>
+                <input asp-for="DateArrivee" type="date" class="form-control" />
+                <span asp-validation-for="DateArrivee" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="DateDepart" class="form-label">Date de départ</label>
+                <input asp-for="DateDepart" type="date" class="form-control" />
+                <span asp-validation-for="DateDepart" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="NombrePersonnes" class="form-label">Nombre de personnes</label>
+                <input asp-for="NombrePersonnes" type="number" min="1" class="form-control" />
+                <span asp-validation-for="NombrePersonnes" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="ModePaiement" class="form-label">Mode de paiement</label>
+                <select asp-for="ModePaiement" class="form-select">
+                    <option value="Carte">Carte bancaire</option>
+                    <option value="Especes">Espèces à l'arrivée</option>
+                    <option value="Virement">Virement</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-lg">Confirmer la réservation</button>
+    </form>
+</div>
