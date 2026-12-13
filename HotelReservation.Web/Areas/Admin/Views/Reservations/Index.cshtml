@@ -1,0 +1,61 @@
+@model PagedList<Reservation>
+@{
+    ViewData["Title"] = "Réservations";
+}
+<h2 class="mb-3">Réservations</h2>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3"><input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Code, client, chambre..." /></div>
+    <div class="col-md-2">
+        <select name="statut" class="form-select">
+            <option value="">Tous les statuts</option>
+            <option value="EnAttente" selected="@(ViewBag.Statut == "EnAttente")">En attente</option>
+            <option value="Confirmee" selected="@(ViewBag.Statut == "Confirmee")">Confirmée</option>
+            <option value="Annulee" selected="@(ViewBag.Statut == "Annulee")">Annulée</option>
+            <option value="Terminee" selected="@(ViewBag.Statut == "Terminee")">Terminée</option>
+        </select>
+    </div>
+    <div class="col-md-2"><input type="date" name="dateDebut" value="@ViewBag.DateDebut" class="form-control" /></div>
+    <div class="col-md-2"><input type="date" name="dateFin" value="@ViewBag.DateFin" class="form-control" /></div>
+    <div class="col-md-2">
+        <select name="tri" class="form-select">
+            <option value="">Plus récentes</option>
+            <option value="arrivee" selected="@(ViewBag.Tri == "arrivee")">Date d'arrivée</option>
+            <option value="montant_desc" selected="@(ViewBag.Tri == "montant_desc")">Montant décroissant</option>
+            <option value="montant" selected="@(ViewBag.Tri == "montant")">Montant croissant</option>
+        </select>
+    </div>
+    <div class="col-md-1"><button class="btn btn-navy w-100" type="submit">Filtrer</button></div>
+</form>
+<div class="table-responsive"><table class="table table-hover bg-white">
+<thead><tr><th>Code</th><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Montant</th><th>Statut</th><th></th></tr></thead>
+<tbody>
+@foreach (var r in Model.Items)
+{
+    <tr>
+        <td><strong>@r.CodeConfirmation</strong></td>
+        <td>@r.Client?.Prenom @r.Client?.Nom</td>
+        <td>@r.Chambre?.TypeChambre?.Nom (N° @r.Chambre?.Numero)</td>
+        <td>@r.DateArrivee.ToString("dd/MM/yyyy")</td>
+        <td>@r.DateDepart.ToString("dd/MM/yyyy")</td>
+        <td>@r.MontantTotal.ToString("0.00") MAD</td>
+        <td><partial name="_BadgeStatut" model="@r.Statut" /></td>
+        <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@r.Id">Détails</a>
+            @if (r.Statut == "EnAttente")
+            {
+                <form asp-action="Confirmer" asp-route-id="@r.Id" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-success">Confirmer</button>
+                </form>
+            }
+            @if (r.Statut != "Annulee" && r.Statut != "Terminee")
+            {
+                <form asp-action="Annuler" asp-route-id="@r.Id" method="post" class="d-inline" onsubmit="return confirm('Annuler cette réservation ?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Annuler</button>
+                </form>
+            }
+        </td>
+    </tr>
+}
+</tbody></table></div>
+<p class="text-muted">@Model.TotalItems réservation(s)</p>
+<partial name="_Pagination" />
