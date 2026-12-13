@@ -1,0 +1,44 @@
+@model PagedList<TypeChambre>
+@{
+    ViewData["Title"] = "Types de chambres";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Types de chambres</h2>
+    <a class="btn btn-gold" asp-action="Create">+ Nouveau type</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5"><input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Rechercher un type..." /></div>
+    <div class="col-md-4">
+        <select name="tri" class="form-select">
+            <option value="">Prix croissant</option>
+            <option value="prix_desc" selected="@(ViewBag.Tri == "prix_desc")">Prix décroissant</option>
+            <option value="capacite" selected="@(ViewBag.Tri == "capacite")">Capacité</option>
+            <option value="nom" selected="@(ViewBag.Tri == "nom")">Nom A-Z</option>
+        </select>
+    </div>
+    <div class="col-md-3"><button class="btn btn-navy w-100" type="submit">Filtrer</button></div>
+</form>
+
+<div class="table-responsive"><table class="table table-hover bg-white align-middle">
+<thead><tr><th>Image</th><th>Nom</th><th>Capacité</th><th>Prix / nuit</th><th>Chambres</th><th>Équipements</th><th></th></tr></thead>
+<tbody>
+@foreach (var t in Model.Items)
+{
+    <tr>
+        <td><img src="@t.ImageUrl" alt="@t.Nom" style="width:80px;height:52px;object-fit:cover;border-radius:8px" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400'" /></td>
+        <td><strong>@t.Nom</strong></td>
+        <td>@t.Capacite pers.</td>
+        <td>@t.PrixParNuit.ToString("0") MAD</td>
+        <td><span class="badge bg-secondary">@t.Chambres.Count</span></td>
+        <td class="small text-muted">@t.Equipements</td>
+        <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@t.Id">Modifier</a>
+            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@t.Id">Supprimer</a>
+        </td>
+    </tr>
+}
+</tbody></table></div>
+<p class="text-muted">@Model.TotalItems type(s)</p>
+
+<partial name="_Pagination" />
