@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Tableau de bord";
+    var dernieres = ViewBag.DernieresReservations as List<Reservation> ?? new List<Reservation>();
+    var alertes = ViewBag.DernieresAlertes as List<Alerte> ?? new List<Alerte>();
+}
+<h2 class="mb-4">Tableau de bord</h2>
+<div class="row g-3">
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="text-muted">Revenus totaux</div><div class="valeur">@(((decimal)ViewBag.RevenusTotal).ToString("0")) MAD</div><small class="text-muted">Ce mois : @(((decimal)ViewBag.RevenusMois).ToString("0")) MAD</small></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="text-muted">Taux d'occupation</div><div class="valeur">@ViewBag.TauxOccupation %</div><small class="text-muted">@ViewBag.ChambresOccupees / @ViewBag.TotalChambres chambres occupées</small></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="text-muted">Réservations (total)</div><div class="valeur">@ViewBag.TotalReservations</div><small class="text-muted">@ViewBag.ReservationsAujourdhui nouvelle(s) aujourd'hui · @ViewBag.ArriveesAujourdhui arrivée(s) prévue(s)</small></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="text-muted">En attente / Alertes</div><div class="valeur">@ViewBag.EnAttente / @ViewBag.AlertesNonLues</div><small class="text-muted">@ViewBag.TotalClients clients au total</small></div></div>
+</div>
+<div class="row g-4 mt-2">
+    <div class="col-lg-8">
+        <div class="card p-3">
+            <h5>Dernières réservations</h5>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>Code</th><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Montant</th><th>Statut</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in dernieres)
+                        {
+                            <tr>
+                                <td><a asp-controller="Reservations" asp-action="Details" asp-route-id="@r.Id">@r.CodeConfirmation</a></td>
+                                <td>@r.Client?.Prenom @r.Client?.Nom</td>
+                                <td>@r.Chambre?.TypeChambre?.Nom (N° @r.Chambre?.Numero)</td>
+                                <td>@r.DateArrivee.ToString("dd/MM/yyyy")</td>
+                                <td>@r.MontantTotal.ToString("0") MAD</td>
+                                <td><partial name="_BadgeStatut" model="@r.Statut" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card p-3">
+            <h5>Dernières alertes</h5>
+            @foreach (var a in alertes)
+            {
+                <div class="border-bottom py-2">
+                    <strong>@a.Titre</strong>
+                    @if (!a.Lue)
+                    {
+                        <span class="badge bg-danger">Nouvelle</span>
+                    }
+                    <p class="mb-0 small text-muted">@a.Message</p>
+                    <small class="text-muted">@a.DateCreation.ToString("dd/MM/yyyy HH:mm")</small>
+                </div>
+            }
+            <a class="btn btn-sm btn-outline-primary mt-3" asp-controller="Alertes" asp-action="Index">Toutes les alertes</a>
+        </div>
+    </div>
+</div>
