@@ -1,0 +1,57 @@
+@model RechercheChambreViewModel
+@{
+    ViewData["Title"] = "Accueil";
+    var types = ViewBag.Types as List<TypeChambre> ?? new List<TypeChambre>();
+}
+<section class="hero">
+    <div class="container">
+        <h1>Bienvenue à l'Hôtel Atlas</h1>
+        <p class="lead">Réservez votre séjour en quelques clics : confirmation immédiate, bon PDF avec QR code.</p>
+        <form asp-action="Chambres" method="get" class="search-box mt-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Date d'arrivée</label>
+                    <input type="date" name="dateArrivee" class="form-control" value="@Model.DateArrivee.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Date de départ</label>
+                    <input type="date" name="dateDepart" class="form-control" value="@Model.DateDepart.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Personnes</label>
+                    <select name="nombrePersonnes" class="form-select">
+                        @for (var i = 1; i <= 4; i++)
+                        {
+                            <option value="@i" selected="@(i == Model.NombrePersonnes)">@i personne(s)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-gold w-100">Rechercher</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+<div class="container mt-5">
+    <h2 class="text-center mb-1">Nos types de chambres</h2>
+    <p class="text-center text-muted mb-4">Du séjour d'affaires à la suite royale, trouvez la chambre qui vous ressemble.</p>
+    <div class="row g-4">
+        @foreach (var type in types)
+        {
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-chambre">
+                    <img src="@(type.ImageUrl ?? "/images/double.jpg")" alt="@type.Nom" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800'" />
+                    <div class="card-body d-flex flex-column">
+                        <h5>@type.Nom</h5>
+                        <p class="text-muted flex-grow-1">@type.Description</p>
+                        <p class="mb-1"><span class="badge bg-secondary">@type.Capacite personne(s)</span></p>
+                        <p class="text-muted small">@type.Equipements</p>
+                        <p class="prix">@type.PrixParNuit.ToString("0") MAD <small>/ nuit</small></p>
+                        <a class="btn btn-navy" asp-action="Chambres" asp-route-nombrePersonnes="@type.Capacite">Voir les disponibilités</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

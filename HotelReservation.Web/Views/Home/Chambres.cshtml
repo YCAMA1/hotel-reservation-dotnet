@@ -1,0 +1,50 @@
+@model PagedList<Chambre>
+@{
+    ViewData["Title"] = "Nos chambres";
+    var arrivee = (DateTime)ViewBag.DateArrivee;
+    var depart = (DateTime)ViewBag.DateDepart;
+    var nuits = Math.Max(1, (depart - arrivee).Days);
+}
+<div class="container mt-4">
+    <h2>Chambres disponibles</h2>
+    <p class="text-muted">Du @arrivee.ToString("dd/MM/yyyy") au @depart.ToString("dd/MM/yyyy") — @nuits nuit(s), @ViewBag.NombrePersonnes personne(s) — @Model.TotalItems chambre(s) trouvée(s)</p>
+    <form method="get" class="row g-2 mb-4">
+        <input type="hidden" name="dateArrivee" value="@arrivee.ToString("yyyy-MM-dd")" />
+        <input type="hidden" name="dateDepart" value="@depart.ToString("yyyy-MM-dd")" />
+        <input type="hidden" name="nombrePersonnes" value="@ViewBag.NombrePersonnes" />
+        <div class="col-md-5">
+            <input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Rechercher un type ou un numéro..." />
+        </div>
+        <div class="col-md-4">
+            <select name="tri" class="form-select">
+                <option value="">Prix croissant</option>
+                <option value="prix_desc" selected="@(ViewBag.Tri == "prix_desc")">Prix décroissant</option>
+                <option value="capacite" selected="@(ViewBag.Tri == "capacite")">Capacité</option>
+            </select>
+        </div>
+        <div class="col-md-3"><button class="btn btn-navy w-100" type="submit">Filtrer</button></div>
+    </form>
+    @if (!Model.Items.Any())
+    {
+        <div class="alert alert-warning">Aucune chambre disponible pour ces critères. Essayez d'autres dates.</div>
+    }
+    <div class="row g-4">
+        @foreach (var chambre in Model.Items)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-chambre">
+                    <img src="@(chambre.TypeChambre?.ImageUrl ?? "/images/double.jpg")" alt="@chambre.TypeChambre?.Nom" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800'" />
+                    <div class="card-body d-flex flex-column">
+                        <h5>@chambre.TypeChambre?.Nom <span class="badge bg-secondary">N° @chambre.Numero</span></h5>
+                        <p class="text-muted flex-grow-1">@chambre.TypeChambre?.Description</p>
+                        <p class="text-muted small mb-1">Étage @chambre.Etage — @chambre.TypeChambre?.Capacite personne(s) max</p>
+                        <p class="text-muted small">@chambre.TypeChambre?.Equipements</p>
+                        <p class="prix">@((chambre.TypeChambre!.PrixParNuit * nuits).ToString("0")) MAD <small>pour @nuits nuit(s)</small></p>
+                        <a class="btn btn-gold" asp-controller="Reservation" asp-action="Creer" asp-route-chambreId="@chambre.Id" asp-route-dateArrivee="@arrivee.ToString("yyyy-MM-dd")" asp-route-dateDepart="@depart.ToString("yyyy-MM-dd")" asp-route-nombrePersonnes="@ViewBag.NombrePersonnes">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <partial name="_Pagination" />
+</div>
