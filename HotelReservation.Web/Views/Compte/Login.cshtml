@@ -1,0 +1,30 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+<div class="container">
+    <div class="auth-box">
+        <h3 class="text-center mb-4">Connexion</h3>
+        <form asp-action="Login" method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="vous@exemple.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MotDePasse" class="form-label">Mot de passe</label>
+                <input asp-for="MotDePasse" class="form-control" />
+                <span asp-validation-for="MotDePasse" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-gold w-100">Se connecter</button>
+        </form>
+        <p class="text-center mt-3 mb-0">Pas encore de compte ? <a asp-action="Register">Créer un compte</a></p>
+        <div class="alert alert-light border mt-3 small mb-0">
+            Comptes de démonstration :<br />
+            Admin : admin@hotel.ma / Admin123!<br />
+            Client : client@hotel.ma / Client123!
+        </div>
+    </div>
+</div>

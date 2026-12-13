@@ -1,0 +1,38 @@
+@model ProfilViewModel
+@{
+    ViewData["Title"] = "Mon profil";
+}
+<div class="container mt-4" style="max-width:640px">
+    <h2>Mon profil</h2>
+    <form asp-action="Profil" method="post" class="card p-4 mt-3">
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" readonly />
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Prenom" class="form-label">Prénom</label>
+                <input asp-for="Prenom" class="form-control" />
+                <span asp-validation-for="Prenom" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Nom" class="form-label">Nom</label>
+                <input asp-for="Nom" class="form-control" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Telephone" class="form-label">Téléphone</label>
+            <input asp-for="Telephone" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Adresse" class="form-label">Adresse</label>
+            <input asp-for="Adresse" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Cin" class="form-label">CIN</label>
+            <input asp-for="Cin" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-gold">Enregistrer</button>
+    </form>
+</div>
