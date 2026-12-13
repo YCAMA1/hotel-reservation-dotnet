@@ -1,0 +1,19 @@
+@model Alerte
+@{
+    ViewData["Title"] = "Nouvelle alerte";
+}
+<h2>Nouvelle alerte</h2>
+<form asp-action="Create" method="post" class="card p-4 mt-3" style="max-width:640px">
+    <div class="mb-3"><label asp-for="Titre" class="form-label">Titre</label><input asp-for="Titre" class="form-control" /><span asp-validation-for="Titre" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Message" class="form-label">Message</label><textarea asp-for="Message" class="form-control" rows="3"></textarea><span asp-validation-for="Message" class="text-danger"></span></div>
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label">Type</label>
+        <select asp-for="Type" class="form-select">
+            <option value="Info">Info</option>
+            <option value="Reservation">Réservation</option>
+            <option value="Client">Client</option>
+            <option value="Paiement">Paiement</option>
+        </select>
+    </div>
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-gold">Créer</button><a class="btn btn-outline-secondary" asp-action="Index">Retour</a></div>
+</form>

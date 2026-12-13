@@ -1,0 +1,62 @@
+@model PagedList<Alerte>
+@{
+    ViewData["Title"] = "Alertes";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Alertes</h2>
+    <div class="d-flex gap-2">
+        <form asp-action="ToutMarquerLu" method="post"><button type="submit" class="btn btn-outline-primary">Tout marquer comme lu</button></form>
+        <a class="btn btn-gold" asp-action="Create">+ Nouvelle alerte</a>
+    </div>
+</div>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3"><input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Rechercher..." /></div>
+    <div class="col-md-2">
+        <select name="type" class="form-select">
+            <option value="">Tous les types</option>
+            <option value="Info" selected="@(ViewBag.Type == "Info")">Info</option>
+            <option value="Reservation" selected="@(ViewBag.Type == "Reservation")">Réservation</option>
+            <option value="Client" selected="@(ViewBag.Type == "Client")">Client</option>
+            <option value="Paiement" selected="@(ViewBag.Type == "Paiement")">Paiement</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="etat" class="form-select">
+            <option value="">Toutes</option>
+            <option value="nonlues" selected="@(ViewBag.Etat == "nonlues")">Non lues</option>
+            <option value="lues" selected="@(ViewBag.Etat == "lues")">Lues</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="tri" class="form-select">
+            <option value="">Plus récentes</option>
+            <option value="ancien" selected="@(ViewBag.Tri == "ancien")">Plus anciennes</option>
+            <option value="type" selected="@(ViewBag.Tri == "type")">Par type</option>
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-navy w-100" type="submit">Filtrer</button></div>
+</form>
+<div class="table-responsive"><table class="table table-hover bg-white">
+<thead><tr><th>Titre</th><th>Message</th><th>Type</th><th>Date</th><th>État</th><th></th></tr></thead>
+<tbody>
+@foreach (var a in Model.Items)
+{
+    <tr class="@(a.Lue ? "" : "table-warning")">
+        <td><strong>@a.Titre</strong></td>
+        <td>@a.Message</td>
+        <td><span class="badge bg-secondary">@a.Type</span></td>
+        <td>@a.DateCreation.ToString("dd/MM/yyyy HH:mm")</td>
+        <td>@(a.Lue ? "Lue" : "Non lue")</td>
+        <td class="text-end">
+            <form asp-action="MarquerLue" asp-route-id="@a.Id" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-primary">@(a.Lue ? "Marquer non lue" : "Marquer lue")</button>
+            </form>
+            <form asp-action="Delete" asp-route-id="@a.Id" method="post" class="d-inline" onsubmit="return confirm('Supprimer cette alerte ?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+}
+</tbody></table></div>
+<p class="text-muted">@Model.TotalItems alerte(s)</p>
+<partial name="_Pagination" />
